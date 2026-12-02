@@ -1183,7 +1183,7 @@ function switchTab(id, noScroll){
 }
 function markSeen(){ var seen = (STORE.get('seen') || '').split(','); $$('.tab').forEach(function(b){ b.classList.toggle('seen', seen.indexOf(b.dataset.tab) > -1 && !b.classList.contains('on')); }); }
 $$('.tab').forEach(function(b){ b.addEventListener('click', function(){ switchTab(b.dataset.tab); }); });
-$$('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ switchTab(b.dataset.go); }); });
+$$('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ if (TABS.indexOf(b.dataset.go) > -1) switchTab(b.dataset.go); }); });
 
 /* ---------- typed answers ---------- */
 function boxKey(el){ return el.dataset.shared ? el.dataset.shared : PREFIX + 'j-' + el.id; }
